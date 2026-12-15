@@ -244,7 +244,7 @@ const updated = new Intl.DateTimeFormat('en-AU', {
 
   .card a {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 0.75rem;
     text-decoration: none;
     color: inherit;
@@ -312,11 +312,14 @@ const updated = new Intl.DateTimeFormat('en-AU', {
     opacity: 1;
   }
 
+  /* One line: long paths end in "…" rather than wrapping. */
   .domain {
     margin-top: 0.1rem;
+    overflow: hidden;
     font-size: 0.875rem;
     color: var(--accent);
-    overflow-wrap: anywhere;
+    white-space: nowrap;
+    text-overflow: ellipsis;
   }
 
   .description {

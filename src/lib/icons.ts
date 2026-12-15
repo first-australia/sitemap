@@ -100,8 +100,12 @@ interface Candidate {
   score: number;
 }
 
-/** Looks for the icons a page declares, then falls back to /favicon.ico. */
-async function discover(pageUrl: string): Promise<Icon> {
+/**
+ * Looks for the icons a page declares, then falls back to /favicon.ico. A
+ * link to a document rather than a page (such as a PDF that redirects to a
+ * file host) gets the icon of the site it's listed under.
+ */
+async function discover(pageUrl: string, isHome = false): Promise<Icon> {
   const candidates: Candidate[] = [];
   let base = pageUrl;
   let pageProblem = "";
@@ -112,6 +116,8 @@ async function discover(pageUrl: string): Promise<Icon> {
     if (page.headers.get("content-type")?.includes("html")) {
       const html = new TextDecoder().decode(await read(page, MAX_PAGE_BYTES));
       candidates.push(...iconLinks(html, base));
+    } else if (!isHome) {
+      return await discover(new URL("/", pageUrl).href, true);
     }
   } catch (error) {
     // Some sites turn the page request away but still serve /favicon.ico.
@@ -120,6 +126,8 @@ async function discover(pageUrl: string): Promise<Icon> {
 
   candidates.sort((a, b) => b.score - a.score);
   candidates.push({ href: new URL("/favicon.ico", base).href, score: 0 });
+  // If the page redirected to another site, the listed site's own icon.
+  candidates.push({ href: new URL("/favicon.ico", pageUrl).href, score: 0 });
 
   const tried = new Set<string>();
   const problems: string[] = [];
