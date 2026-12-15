@@ -47,61 +47,84 @@ sites:
     description: News, programs and how to get involved.
     group: start
     host: Wix
-    owner: Comms
-
-  - name: Event dashboard
+    tags: [Program info, Public site]
+  - name: Australian Dashboard
     url: https://firstaustralia.systems
     description: Register teams, enter events and sign up to volunteer.
-    group: events
+    group: start
     tags: [Teams, Coaches, Volunteers, Registration]
     host: DigitalOcean
-    owner: Dev team
+
+  - name: FIRST LEGO League
+    url: https://www.firstaustralia.org/first-lego-league
+    description: FIRST LEGO League in Australia.
+    group: fll
+    tags: [Program info]
+    host: Wix
   - name: FLL score calculator
     url: https://firstaustralia.systems/score-calculator
     description: Work out a robot game score.
     group: fll
     tags: [Robot game, Scoring, Judges]
     host: DigitalOcean
-    owner: Dev team
   - name: FLL Game timer (1)
     url: https://www.firstaustralia.systems/game-timer
     description: Dashboard in-built timer
     group: fll
-
+    tags: [Robot game, A/V]
   - name: FLL Game timer (2)
     url: https://fll-timer.achery.dev/
-    description: Secondary option for FLL timer
+    description: Secondary option for FLL timer, with remote control
     group: fll
-
+    owner: Fred Westling
+    tags: [Robot game, A/V]
   - name: FLL Game timer (3)
     url: https://fll-timer.com/
     description: Third option for FLL timer
     group: fll
-
+    owner: External community
+    tags: [Robot game, A/V]
   - name: Cadence
     url: https://cadence.westling.io/
     description: Cadence generates match & judging schedules, event printouts and more
     group: fll
+    tags: [Event prep, scheduling, sign generation]
+    owner: Fred Westling
+
   - name: FIRST Tech Challenge
     url: https://www.firstaustralia.org/first-tech-challenge
     description: FIRST Tech Challenge in Australia.
     group: ftc
     host: Wix
+    tags: [Program info]
   - name: FTC Scoring software
     url: https://github.com/first-tech-Challenge/scorekeeper#current-links
     description: Official scoring software
     group: ftc
-
+    tags: [Robot game, A/V]
   - name: FTC OBS switcher
     url: https://beta.obs.vens.co/
     description: FTC OBS switcher
     group: ftc
+    tags: [A/V]
+    owner: External community
+
+  - name: FIRST Robotics Competition
+    url: https://www.firstaustralia.org/first-robotics-competition
+    description: FIRST Robotics Competition in Australia
+    group: frc
+    tags: [Program info]
+  - name: Blue alliance
+    url: https://www.thebluealliance.com/
+    description: FRC game scores & data
+    group: frc
+    tags: [Robot game, scouting]
 
   - name: Tournament directors
     url: https://www.firstaustralia.org/tournament-directors
     description: Resources for running a tournament.
     group: events
-    tags: [Tournament directors]
+    tags: [Tournament directors, Event prep]
     host: Wix
   - name: Consent and release
     url: https://www.firstaustralia.org/consent-release-doc
@@ -114,14 +137,7 @@ sites:
     url: https://first-australia.github.io/award-soundboard/
     description: Soundboard when closing ceremony hands awards to teams
     group: other
-
-  - name: Event dashboard (staging)
-    url: https://staging.firstaustralia.systems
-    description: Test copy of the dashboard, for the dev team.
-    group: events
-    host: DigitalOcean
-    owner: Dev team
-    public: false
+    tags: [A/V, Awards]
 
   - name: FIRST
     url: https://www.firstinspires.org
