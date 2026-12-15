@@ -14,11 +14,13 @@ groups:
   - id: start
     title: Start here
   - id: fll
-    title: FIRST Lego League
-    description: Sites for each FLL in Australia.
+    title: FIRST LEGO League
+    description: The program in Australia, and tools for running its events.
   - id: ftc
     title: FIRST Tech Challenge
-    description: Sites for each FTC in Australia.
+    description: The program in Australia, and tools for running its events.
+  - id: frc
+    title: FIRST Robotics Competition
   - id: events
     title: Teams, events and volunteers
   - id: other
@@ -47,15 +49,6 @@ sites:
     host: Wix
     owner: Comms
 
-  # Programs: one entry per program site, for example:
-  #
-  # - name: FIRST LEGO League
-  #   url: https://...
-  #   description: Ages 4 to 16. Discover, Explore and Challenge.
-  #   group: programs
-  #   tags: [LEGO League, Primary, Secondary]
-  #   host: Wix
-
   - name: Event dashboard
     url: https://firstaustralia.systems
     description: Register teams, enter events and sign up to volunteer.
@@ -63,7 +56,13 @@ sites:
     tags: [Teams, Coaches, Volunteers, Registration]
     host: DigitalOcean
     owner: Dev team
-
+  - name: FLL score calculator
+    url: https://firstaustralia.systems/score-calculator
+    description: Work out a robot game score.
+    group: fll
+    tags: [Robot game, Scoring, Judges]
+    host: DigitalOcean
+    owner: Dev team
   - name: FLL Game timer (1)
     url: https://www.firstaustralia.systems/game-timer
     description: Dashboard in-built timer
@@ -83,7 +82,11 @@ sites:
     url: https://cadence.westling.io/
     description: Cadence generates match & judging schedules, event printouts and more
     group: fll
-
+  - name: FIRST Tech Challenge
+    url: https://www.firstaustralia.org/first-tech-challenge
+    description: FIRST Tech Challenge in Australia.
+    group: ftc
+    host: Wix
   - name: FTC Scoring software
     url: https://github.com/first-tech-Challenge/scorekeeper#current-links
     description: Official scoring software
@@ -93,6 +96,19 @@ sites:
     url: https://beta.obs.vens.co/
     description: FTC OBS switcher
     group: ftc
+
+  - name: Tournament directors
+    url: https://www.firstaustralia.org/tournament-directors
+    description: Resources for running a tournament.
+    group: events
+    tags: [Tournament directors]
+    host: Wix
+  - name: Consent and release
+    url: https://www.firstaustralia.org/consent-release-doc
+    description: The consent and release document for team members.
+    group: events
+    tags: [Teams, Coaches]
+    host: Wix
 
   - name: Award soundboard
     url: https://first-australia.github.io/award-soundboard/
