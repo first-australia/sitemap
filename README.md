@@ -34,6 +34,22 @@ src/data/sites.yaml needs fixing before the site can build:
 A failed build deploys nothing, so the live site stays as it was. The **Build**
 check on GitHub shows the same message.
 
+## Site icons
+
+Each card shows the site's own icon. The build fetches it from the icons the
+site declares, or its `/favicon.ico`, shrinks it to a small PNG and serves it
+from this site. Visitors' browsers never contact the listed sites or a favicon
+service. Icons are fetched afresh on every build, so a site's new icon appears
+at the next deploy.
+
+If a site's icon can't be fetched, its card shows the site's initial and the
+build log says why. The build still succeeds. On GitHub, the reasons appear as
+warnings on the **Build** run's page.
+
+To choose a site's icon yourself, set `icon` on its entry in `sites.yaml`: an
+`https://` image address, a file you've added under `public/` (for example
+`/custom-icons/soundboard.png`), or `none` for just the initial.
+
 ## Changing the sections
 
 The `groups:` list at the top of `sites.yaml` sets the page's sections and
@@ -101,12 +117,14 @@ without any commits. If the Monday check stops running, re-enable it in the
 
 ## Files
 
-| Path                       | What it is                                 |
-| -------------------------- | ------------------------------------------ |
-| `src/data/sites.yaml`      | The list. Most changes happen here.        |
-| `src/lib/sites.ts`         | Reads and checks the list.                 |
-| `src/pages/index.astro`    | The page, its styles and the search box.   |
-| `src/layouts/Layout.astro` | Shared page head, colours and dark mode.   |
-| `src/pages/404.astro`      | The "page not found" page.                 |
-| `.do/app.yaml`             | DigitalOcean App Platform settings.        |
-| `.github/workflows/`       | The build check and the weekly link check. |
+| Path                        | What it is                                 |
+| --------------------------- | ------------------------------------------ |
+| `src/data/sites.yaml`       | The list. Most changes happen here.        |
+| `src/lib/sites.ts`          | Reads and checks the list.                 |
+| `src/lib/icons.ts`          | Finds and shrinks each site's icon.        |
+| `src/pages/icons/[file].ts` | Writes the icons into the built site.      |
+| `src/pages/index.astro`     | The page, its styles and the search box.   |
+| `src/layouts/Layout.astro`  | Shared page head, colours and dark mode.   |
+| `src/pages/404.astro`       | The "page not found" page.                 |
+| `.do/app.yaml`              | DigitalOcean App Platform settings.        |
+| `.github/workflows/`        | The build check and the weekly link check. |

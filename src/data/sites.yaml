@@ -35,6 +35,10 @@ sites:
   # host         Optional. Where it runs (Wix, DigitalOcean, ...). Not shown.
   # owner        Optional. Who looks after it. Not shown.
   # public       Optional. false keeps it off the page.
+  # icon         Optional. Normally found automatically from the site. To
+  #              choose one, give an https:// image address, a file you've
+  #              added under public/ (like /custom-icons/soundboard.png), or
+  #              none to show the site's initial.
 
   - name: FIRST Australia
     url: https://firstaustralia.org

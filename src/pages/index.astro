@@ -1,9 +1,16 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { iconsFor } from '../lib/icons';
 import { loadSections } from '../lib/sites';
 
 const sections = loadSections();
 const total = sections.reduce((sum, section) => sum + section.sites.length, 0);
+
+const icons = await iconsFor(sections.flatMap((section) => section.sites));
+
+/** Shown in place of an icon that couldn't be found. */
+const initial = (name: string) =>
+  name.match(/[\p{L}\p{N}]/u)?.[0]?.toUpperCase() ?? '•';
 
 const updated = new Intl.DateTimeFormat('en-AU', {
   dateStyle: 'long',
@@ -51,8 +58,26 @@ const updated = new Intl.DateTimeFormat('en-AU', {
             {section.sites.map((site) => (
               <li class="card" data-text={site.searchText}>
                 <a href={site.url}>
-                  <span class="name">{site.name}</span>
-                  <span class="domain">{site.domain}</span>
+                  {icons.get(site.url) ? (
+                    <span class="icon" aria-hidden="true">
+                      <img
+                        src={icons.get(site.url)?.path}
+                        alt=""
+                        width="24"
+                        height="24"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </span>
+                  ) : (
+                    <span class="icon initial" aria-hidden="true">
+                      {initial(site.name)}
+                    </span>
+                  )}
+                  <span class="label">
+                    <span class="name">{site.name}</span>
+                    <span class="domain">{site.domain}</span>
+                  </span>
                 </a>
                 <p class="description">{site.description}</p>
                 {site.tags.length > 0 && (
@@ -219,7 +244,8 @@ const updated = new Intl.DateTimeFormat('en-AU', {
 
   .card a {
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
     text-decoration: none;
     color: inherit;
   }
@@ -231,6 +257,39 @@ const updated = new Intl.DateTimeFormat('en-AU', {
     inset: 0;
     border-radius: inherit;
   }
+
+  .label {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  /* A white tile, so dark icons stay visible in dark mode too. */
+  .icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+
+  .icon img {
+    width: 1.5rem;
+    height: 1.5rem;
+    object-fit: contain;
+  }
+
+  .icon.initial {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-color: transparent;
+  }
+
 
   .card a:focus-visible {
     outline: none;

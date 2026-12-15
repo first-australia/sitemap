@@ -45,6 +45,12 @@ const Site = z.strictObject({
   host: text().optional(),
   owner: text().optional(),
   public: z.boolean("should be true or false").default(true),
+  icon: text()
+    .regex(
+      /^(none|\/\S+|https:\/\/\S+)$/,
+      'should be an https:// address, a file in public/ (like /custom-icons/name.png), or "none"',
+    )
+    .optional(),
 });
 
 const Directory = z
