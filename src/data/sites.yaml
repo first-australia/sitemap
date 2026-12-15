@@ -104,7 +104,7 @@ sites:
     tags: [Robot game, A/V]
   - name: FTC OBS switcher
     url: https://beta.obs.vens.co/
-    description: FTC OBS switcher
+    description: Automatically swap A/V cameras to the playing field
     group: ftc
     tags: [A/V]
     owner: External community
@@ -139,7 +139,7 @@ sites:
     group: other
     tags: [A/V, Awards]
 
-  - name: FIRST
+  - name: FIRST HQ
     url: https://www.firstinspires.org
     description: The global FIRST organisation, its programs and each season's challenge.
     group: worldwide
