@@ -13,11 +13,16 @@
 groups:
   - id: start
     title: Start here
-  - id: programs
-    title: Programs
-    description: Sites for each FIRST program in Australia.
+  - id: fll
+    title: FIRST Lego League
+    description: Sites for each FLL in Australia.
+  - id: ftc
+    title: FIRST Tech Challenge
+    description: Sites for each FTC in Australia.
   - id: events
     title: Teams, events and volunteers
+  - id: other
+    title: Other useful sites
   - id: worldwide
     title: FIRST worldwide
 
@@ -54,6 +59,41 @@ sites:
     tags: [Teams, Coaches, Volunteers, Registration]
     host: DigitalOcean
     owner: Dev team
+
+  - name: FLL Game timer (1)
+    url: https://www.firstaustralia.systems/game-timer
+    description: Dashboard in-built timer
+    group: fll
+
+  - name: FLL Game timer (2)
+    url: https://fll-timer.achery.dev/
+    description: Secondary option for FLL timer
+    group: fll
+
+  - name: FLL Game timer (3)
+    url: https://fll-timer.com/
+    description: Third option for FLL timer
+    group: fll
+
+  - name: Cadence
+    url: https://cadence.westling.io/
+    description: Cadence generates match & judging schedules, event printouts and more
+    group: fll
+
+  - name: FTC Scoring software
+    url: https://github.com/first-tech-Challenge/scorekeeper#current-links
+    description: Official scoring software
+    group: ftc
+
+  - name: FTC OBS switcher
+    url: https://beta.obs.vens.co/
+    description: FTC OBS switcher
+    group: ftc
+
+  - name: Award soundboard
+    url: https://first-australia.github.io/award-soundboard/
+    description: Soundboard when closing ceremony hands awards to teams
+    group: other
 
   - name: Event dashboard (staging)
     url: https://staging.firstaustralia.systems
