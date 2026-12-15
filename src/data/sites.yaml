@@ -1,0 +1,70 @@
+# The FIRST Australia website directory.
+#
+# This file is the whole list: the page is built from it. To add a site, copy
+# an entry under `sites:` and change it. To take one off the page without
+# deleting it, set `public: false`.
+#
+# If something here is wrong (a missing field, a typo in a field name, a group
+# that doesn't exist), the build stops and says which entry and why, and the
+# live site stays as it was.
+
+# Sections of the page, in the order they appear. A section with no public
+# sites in it is left off the page.
+groups:
+  - id: start
+    title: Start here
+  - id: programs
+    title: Programs
+    description: Sites for each FIRST program in Australia.
+  - id: events
+    title: Teams, events and volunteers
+  - id: worldwide
+    title: FIRST worldwide
+
+sites:
+  # name         Shown as the link text.
+  # url          The full address, starting with https://
+  # description  One short line: what someone will find there.
+  # group        One of the group ids above. Sites appear in the order listed.
+  # tags         Optional. Programs or audiences; the search box matches them.
+  # host         Optional. Where it runs (Wix, DigitalOcean, ...). Not shown.
+  # owner        Optional. Who looks after it. Not shown.
+  # public       Optional. false keeps it off the page.
+
+  - name: FIRST Australia
+    url: https://firstaustralia.org
+    description: News, programs and how to get involved.
+    group: start
+    host: Wix
+    owner: Comms
+
+  # Programs: one entry per program site, for example:
+  #
+  # - name: FIRST LEGO League
+  #   url: https://...
+  #   description: Ages 4 to 16. Discover, Explore and Challenge.
+  #   group: programs
+  #   tags: [LEGO League, Primary, Secondary]
+  #   host: Wix
+
+  - name: Event dashboard
+    url: https://firstaustralia.systems
+    description: Register teams, enter events and sign up to volunteer.
+    group: events
+    tags: [Teams, Coaches, Volunteers, Registration]
+    host: DigitalOcean
+    owner: Dev team
+
+  - name: Event dashboard (staging)
+    url: https://staging.firstaustralia.systems
+    description: Test copy of the dashboard, for the dev team.
+    group: events
+    host: DigitalOcean
+    owner: Dev team
+    public: false
+
+  - name: FIRST
+    url: https://www.firstinspires.org
+    description: The global FIRST organisation, its programs and each season's challenge.
+    group: worldwide
+    tags: [Global]

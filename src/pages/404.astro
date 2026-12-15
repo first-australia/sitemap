@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Page not found · FIRST Australia websites"
+  description="This page doesn't exist."
+>
+  <main>
+    <h1>Page not found</h1>
+    <p>
+      There's nothing at this address.{' '}
+      <a href="/">See all FIRST Australia websites</a>.
+    </p>
+  </main>
+</Layout>
+
+<style>
+  main {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: clamp(3rem, 10vw, 6rem) 1.5rem;
+  }
+
+  h1 {
+    margin: 0 0 0.75rem;
+    font-size: 2rem;
+  }
+
+  p {
+    color: var(--muted);
+  }
+</style>

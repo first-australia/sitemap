@@ -1,0 +1,41 @@
+# DigitalOcean App Platform spec for the website directory.
+# Reference: https://docs.digitalocean.com/products/app-platform/reference/app-spec/
+#
+# Create the app once:
+#   doctl apps create --spec .do/app.yaml
+# (or in the control panel: Create App > GitHub > this repo, then match the
+# settings below). After that, every push to main rebuilds and deploys the
+# site. A build that fails, such as a mistake in sites.yaml, deploys nothing:
+# the live site stays as it was.
+#
+# Two values to change before creating it: github.repo and the domain.
+
+name: first-australia-sites
+region: syd
+
+static_sites:
+  - name: web
+    github:
+      # CHANGE to this repo. DigitalOcean's GitHub app needs access to it.
+      repo: first-australia/sitemap
+      branch: main
+      deploy_on_push: true
+    environment_slug:
+      node-js
+      # App Platform installs dependencies with pnpm because pnpm-lock.yaml is
+    # here, using the version in package.json's packageManager field.
+    build_command: pnpm build
+    output_dir: dist
+    error_document: 404.html
+
+domains:
+  # CHANGE to the address you want. Then, where that domain's DNS is hosted
+  # (DNSimple for firstaustralia.systems; Wix if Wix runs the domain), add a
+  # CNAME record from this name to the app's default address, which App
+  # Platform shows under Settings > Domains.
+  - domain: sites.firstaustralia.org
+    type: PRIMARY
+
+alerts:
+  - rule: DEPLOYMENT_FAILED
+  - rule: DOMAIN_FAILED
