@@ -19,12 +19,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-       # Installs the pnpm version in package.json's packageManager field.
+      # Installs the pnpm version in package.json's packageManager field.
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v4
         with:
           # The same Node version App Platform uses: engines.node.
           node-version-file: package.json
-   cache: pnpm
+          cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
