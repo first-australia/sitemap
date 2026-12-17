@@ -3,9 +3,9 @@
 One page that lists every FIRST Australia website, built from a single list:
 [`src/data/sites.yaml`](src/data/sites.yaml).
 
-It's a static site built with [Astro](https://astro.build). It's hosted on
-DigitalOcean App Platform, which rebuilds it on every push to `main`. Visitors
-get plain HTML: the only JavaScript is the search box.
+It's a static site built with [Astro](https://astro.build), published to
+GitHub Pages by GitHub Actions on every push to `main`. Visitors get plain
+HTML: the only JavaScript is the search box.
 
 ## Adding or changing a site
 
@@ -31,20 +31,20 @@ src/data/sites.yaml needs fixing before the site can build:
   - Site 2 ("Event dashboard"), url: should be the full address, starting with https://
 ```
 
-A failed build deploys nothing, so the live site stays as it was. The **Build**
-check on GitHub shows the same message.
+A failed build publishes nothing, so the live site stays as it was. The
+**Build and deploy** check on GitHub shows the same message.
 
 ## Site icons
 
 Each card shows the site's own icon. The build fetches it from the icons the
 site declares, or its `/favicon.ico`, shrinks it to a small PNG and serves it
 from this site. Visitors' browsers never contact the listed sites or a favicon
-service. Icons are fetched afresh on every build, so a site's new icon appears
-at the next deploy.
+service. Icons are fetched afresh on every build, and the site is rebuilt every
+Monday, so a site's new icon appears within a week.
 
 If a site's icon can't be fetched, its card shows the site's initial and the
 build log says why. The build still succeeds. On GitHub, the reasons appear as
-warnings on the **Build** run's page.
+warnings on the **Build and deploy** run's page.
 
 To choose a site's icon yourself, set `icon` on its entry in `sites.yaml`: an
 `https://` image address, a file you've added under `public/` (for example
@@ -78,27 +78,38 @@ pnpm run dev
 Then open http://localhost:4321. The page reloads as you edit `sites.yaml`.
 `pnpm run build` produces the finished site in `dist/`.
 
-## Deploying
+## Publishing
 
-The App Platform settings are in [`.do/app.yaml`](.do/app.yaml). The first
-time:
+[`.github/workflows/deploy.yaml`](.github/workflows/deploy.yaml) publishes the
+site to GitHub Pages on every push to `main`, every Monday morning, and when
+you run **Build and deploy** from the **Actions** tab. Pull requests are built
+and checked, but not published.
 
-1. In `.do/app.yaml`, set `github.repo` to this repository and `domain` to the
-   address you want.
-2. Give DigitalOcean's GitHub app access to this repository, then create the
-   app:
+GitHub Pages is free for public repositories. A private repository needs GitHub
+Pro, Team or Enterprise.
 
-   ```bash
-   doctl apps create --spec .do/app.yaml
-   ```
+The first time:
 
-3. Where that domain's DNS is hosted, add a `CNAME` record from the chosen
-   name (e.g. `sites`) to the app's default address
-   (`something.ondigitalocean.app`, under the app's **Settings > Domains**).
-   App Platform then issues the HTTPS certificate itself.
-4. In [`astro.config.mjs`](astro.config.mjs), set `site` to the same address.
+1. In the repository's **Settings > Pages**, set **Source** to
+   **GitHub Actions**.
+2. Run **Build and deploy** from the **Actions** tab, or push to `main`. The
+   site appears at `https://<owner>.github.io/<repository>/`.
 
-After that, pushing to `main` deploys.
+To use your own address, such as `sites.firstaustralia.org`:
+
+1. Where that domain's DNS is hosted, add a `CNAME` record from the name (e.g.
+   `sites`) to `<owner>.github.io`. For the FIRST Australia organisation that's
+   `first-australia.github.io`.
+2. In **Settings > Pages**, enter the address under **Custom domain** and save.
+   Once GitHub has checked the DNS record, tick **Enforce HTTPS**.
+3. Run **Build and deploy** again, so the site's links are rebuilt for the new
+   address.
+
+The workflow reads the address from the Pages settings, so the code doesn't
+change. ([`astro.config.mjs`](astro.config.mjs) only sets the address for
+builds on your own computer.) To stop another GitHub account's site from
+claiming the address, verify the domain in the organisation's
+**Settings > Pages**.
 
 ## Broken link checks
 
@@ -112,19 +123,19 @@ Some sites turn away automated checkers even though they work in a browser.
 To skip one, add its address to a `.lycheeignore` file in the repo root.
 
 In a public repository, GitHub turns scheduled workflows off after 60 days
-without any commits. If the Monday check stops running, re-enable it in the
-**Actions** tab.
+without any commits. If the Monday link check or rebuild stops running,
+re-enable it in the **Actions** tab.
 
 ## Files
 
-| Path                        | What it is                                 |
-| --------------------------- | ------------------------------------------ |
-| `src/data/sites.yaml`       | The list. Most changes happen here.        |
-| `src/lib/sites.ts`          | Reads and checks the list.                 |
-| `src/lib/icons.ts`          | Finds and shrinks each site's icon.        |
-| `src/pages/icons/[file].ts` | Writes the icons into the built site.      |
-| `src/pages/index.astro`     | The page, its styles and the search box.   |
-| `src/layouts/Layout.astro`  | Shared page head, colours and dark mode.   |
-| `src/pages/404.astro`       | The "page not found" page.                 |
-| `.do/app.yaml`              | DigitalOcean App Platform settings.        |
-| `.github/workflows/`        | The build check and the weekly link check. |
+| Path                        | What it is                                    |
+| --------------------------- | --------------------------------------------- |
+| `src/data/sites.yaml`       | The list. Most changes happen here.           |
+| `src/lib/sites.ts`          | Reads and checks the list.                    |
+| `src/lib/icons.ts`          | Finds and shrinks each site's icon.           |
+| `src/lib/paths.ts`          | Adds the base path GitHub Pages may need.     |
+| `src/pages/icons/[file].ts` | Writes the icons into the built site.         |
+| `src/pages/index.astro`     | The page, its styles and the search box.      |
+| `src/layouts/Layout.astro`  | Shared page head, colours and dark mode.      |
+| `src/pages/404.astro`       | The "page not found" page.                    |
+| `.github/workflows/`        | Build and publish, and the weekly link check. |
