@@ -2,7 +2,10 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  // The address the directory will live at. Change it to match the domain in
-  // .do/app.yaml: it's used for the page's canonical link.
-  site: 'https://sites.firstaustralia.org',
+  // The deploy workflow sets SITE_URL and BASE_PATH from the repository's
+  // GitHub Pages settings. With a custom domain the site is at its root; without
+  // one it's at https://<owner>.github.io/<repository>/. The fallbacks are for
+  // building on your own computer.
+  site: process.env.SITE_URL || 'https://sites.firstaustralia.org',
+  base: process.env.BASE_PATH || '/',
 });

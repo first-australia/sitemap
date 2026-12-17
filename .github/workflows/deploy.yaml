@@ -1,0 +1,76 @@
+name: Build and deploy
+
+# Builds the site for every pull request, so a mistake in sites.yaml shows as a
+# red cross on GitHub, with the build log saying which entry to fix.
+#
+# On main it also publishes the site to GitHub Pages: on every push, every
+# Monday morning (so the sites' icons stay current), and when run from the
+# Actions tab. A build that fails publishes nothing, so the live site stays as
+# it was.
+#
+# Needs Settings > Pages > Source set to "GitHub Actions".
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 20 * * 0" # Sunday 20:00 UTC: Monday 06:00 AEST, 07:00 AEDT
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One publish at a time. A newer run waits rather than cancelling one that's
+# part-way through publishing.
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    env:
+      PUBLISH: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    steps:
+      - uses: actions/checkout@v7
+      # Installs the pnpm version in package.json's packageManager field.
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: package.json
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      # The site's address and base path, from Settings > Pages: the base path
+      # is "" with a custom domain and "/<repository>" without one.
+      - id: pages
+        if: env.PUBLISH == 'true'
+        uses: actions/configure-pages@v6
+
+      - run: pnpm build
+        env:
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+
+      - if: env.PUBLISH == 'true'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
