@@ -58,7 +58,7 @@ their order. A section with no public sites is left off the page.
 ## Running it on your computer
 
 You need Node.js 26 and pnpm 12.4.2, the version pinned in `package.json`.
-Corepack, which comes with Node.js 26, fetches the right pnpm for you. Turn it
+Corepack, which doesn't come with Node.js 26, fetches the right pnpm for you. Turn it
 on once:
 
 ```bash
