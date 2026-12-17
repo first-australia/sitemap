@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { iconsFor } from '../lib/icons';
+import { withBase } from '../lib/paths';
 import { loadSections } from '../lib/sites';
 
 const sections = loadSections();
@@ -61,7 +62,7 @@ const updated = new Intl.DateTimeFormat('en-AU', {
                   {icons.get(site.url) ? (
                     <span class="icon" aria-hidden="true">
                       <img
-                        src={icons.get(site.url)?.path}
+                        src={withBase(icons.get(site.url)?.path ?? '')}
                         alt=""
                         width="24"
                         height="24"

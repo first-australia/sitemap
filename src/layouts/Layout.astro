@@ -1,13 +1,15 @@
 ---
+import { withBase } from '../lib/paths';
 interface Props {
   title: string;
   description: string;
+  /** False for pages search engines shouldn't list, such as the 404 page. */
+  indexable?: boolean;
 }
 
-const { title, description } = Astro.props;
-const canonical = Astro.site
-  ? new URL(Astro.url.pathname, Astro.site)
-  : undefined;
+const { title, description, indexable = true } = Astro.props;
+const canonical =
+  indexable && Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
 ---
 
 <!doctype html>
@@ -17,8 +19,9 @@ const canonical = Astro.site
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     {canonical && <link rel="canonical" href={canonical} />}
+     {!indexable && <meta name="robots" content="noindex" />}
     <title>{title}</title>
   </head>
   <body>

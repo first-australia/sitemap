@@ -1,16 +1,18 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { withBase } from '../lib/paths';
 ---
 
 <Layout
   title="Page not found · FIRST Australia websites"
   description="This page doesn't exist."
+  indexable={false}
 >
   <main>
     <h1>Page not found</h1>
     <p>
       There's nothing at this address.{' '}
-      <a href="/">See all FIRST Australia websites</a>.
+      <a href={withBase('/')}>See all FIRST Australia websites</a>.
     </p>
   </main>
 </Layout>
